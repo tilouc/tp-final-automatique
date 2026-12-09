@@ -4,7 +4,7 @@ a=C.append
 W=9638
 a(['h1','Introduction'])
 a(['p',"Ce TP porte sur le pilote automatique d'un navire. On cherche à asservir l'angle de barre (le cap) à partir de la commande du safran, en suivant les quatre étapes de l'énoncé : identification du processus, analyse temporelle, analyse fréquentielle, puis correction."])
-a(['p',"Tous les calculs et toutes les simulations ont été refaits avec les mêmes valeurs que dans l'énoncé. Les scripts MATLAB utilisés sont recopiés dans le rapport et fournis en annexe (dossier matlab). Un script construit automatiquement les schémas Simulink des figures 7, 9, 11, 13, 14 et 16 de l'énoncé, ce qui permet de rejouer chaque question sans avoir à placer les blocs à la main. Les courbes et les valeurs numériques du rapport ont été calculées à partir des mêmes fonctions de transfert, avec un pas de 0,01 s pour les simulations de 150 s. Les scripts de calcul sont fournis en annexe."])
+a(['p',"Tous les calculs et toutes les simulations ont été refaits avec les mêmes valeurs que dans l'énoncé. Les scripts MATLAB utilisés sont recopiés dans le rapport et fournis en annexe (dossier matlab). Un script construit automatiquement les schémas Simulink des figures 7, 9, 11, 13, 14 et 16 de l'énoncé, ce qui permet de rejouer chaque question sans avoir à placer les blocs à la main. Les schémas, les Scopes, le lieu de Black et la réponse indicielle en boucle fermée viennent de nos simulations sous MATLAB et Simulink R2026b. Les autres courbes (identification, comparaisons entre correcteurs) ont été tracées à partir des mêmes fonctions de transfert, avec un pas de 0,01 s pour les simulations de 150 s. Tous les scripts sont fournis en annexe."])
 
 a(['h1','1. Identification du système'])
 a(['p',"L'essai en boucle ouverte, avec un échelon unitaire en entrée, donne le tableau de mesures de l'énoncé. On commence par tracer s(t) avec le script suivant (fichier tp_identification.m)."])
@@ -45,7 +45,7 @@ a(['img','q2_scope_GH_H.png',"Scope Visu_2courbes : effet de l'actionneur sur 1,
 a(['cap','cap_fig9_Visu_2courbes.png',"Scope Simulink Visu_2courbes : G(p)H(p) en jaune, H(p) en bleu"])
 a(['p',"L'actionneur introduit un retard de traînage de 0,1 s : les deux réponses ont la même pente finale, mais celle de G(p)H(p) est décalée. À 1,4 s, on lit 1,05 avec l'actionneur et 1,15 sans."])
 a(['h2','2.2 Lieu de Black en boucle ouverte'])
-a(['p',"Dans Model Linearizer, on choisit Nichols Plot, on active la grille (abaque de Black) et on regroupe les deux courbes (I/O grouping > all). Un clic sur chaque courbe donne le gain et la phase au point voulu."])
+a(['p',"Dans Model Linearizer, on choisit Nichols Plot, on active la grille (abaque de Black) et on regroupe les deux courbes (I/O grouping > all). Un clic sur chaque courbe donne le gain et la phase au point voulu. La boîte à outils Simulink Control Design (Model Linearizer) n'étant pas installée sur notre poste, le lieu de Black a été tracé avec le script generer_black_et_reponse.m. Ce script lit G(p) et H(p) directement dans le modèle tp_fig9 et calcule leur réponse en fréquence, ce qui donne le même lieu que Nichols Plot."])
 a(['img','q3_black.png',"lieux de Black de H(p) et de G(p)H(p)",470])
 a(['q','3',["Donner pour chacun des deux systèmes :","- la valeur obtenue pour le gain en dB lorsque la phase est à −180°","- la valeur obtenue pour la phase en ° lorsque le gain est à 0 dB."]])
 a(['rep'])
@@ -59,14 +59,14 @@ a(['table',['Système','Marge de gain','Marge de phase'],[['H(p)','infinie','76,
 a(['p',"L'actionneur dégrade les deux marges. Son pôle en −10 rad/s ajoute un déphasage supplémentaire de −arctan(0,1ω). À la pulsation de coupure (0,97 rad/s), cela fait 5,5° de moins, d'où la marge de phase qui passe de 76,3° à 70,9°. Surtout, la phase totale peut maintenant descendre sous −180° : le lieu traverse l'axe à 6,32 rad/s et la marge de gain devient finie."])
 a(['p',"Concrètement, H(p) seul en boucle fermée reste stable quel que soit le gain qu'on lui ajoute, puisque c'est un second ordre. Avec l'actionneur, le système est du troisième ordre et devient instable dès que le gain de boucle est multiplié par 14. Un modèle sans actionneur serait donc trop optimiste sur la stabilité."])
 a(['h2','2.3 Réponse temporelle en boucle fermée'])
-a(['p',"On referme la boucle avec un retour unitaire et un comparateur (bloc Sum réglé sur |+−), puis on trace la réponse indicielle avec Linear Analysis (Step). Les caractéristiques sont réglées comme sur la figure 12 de l'énoncé : temps de réponse à 5 %, temps de montée de 10 % à 90 %."])
+a(['p',"On referme la boucle avec un retour unitaire et un comparateur (bloc Sum réglé sur |+−), puis on trace la réponse indicielle. Sans Model Linearizer, on la simule directement avec le modèle et on mesure ses caractéristiques avec les réglages de la figure 12 de l'énoncé : temps de réponse à 5 %, temps de montée de 10 % à 90 %."])
 a(['img','schema_fig11.png',"schéma Simulink du système bouclé",470])
 a(['cap','cap_fig11_visu_GH_p_.png',"Scope Simulink visu_GH(p) en boucle fermée"])
 a(['img','q5_step_bf.png',"réponse indicielle en boucle fermée et ses caractéristiques",440])
 a(['q','5',["Relever toutes les caractéristiques temporelles de cette réponse : rise time (10 % à 90 %), settling time (5 %), steady state (valeur finale)."]])
 a(['rep'])
 a(['table',['Caractéristique','Valeur'],[['Rise time (10 % → 90 %)','1,46 s'],['Settling time (5 %)','2,10 s'],['Steady state','1'],['Dépassement','0,29 % (pic à 1,003 à t = 3,5 s)']],[4819,4819]])
-a(['p',"La réponse est lente et presque sans dépassement. Les pôles de la boucle fermée sont −10,6 et −1,71 ± 0,92j. Le couple de pôles complexes, bien amorti (ζ ≈ 0,88), impose la dynamique. La valeur finale vaut 1 : en asservissement, la sortie suit exactement la consigne, grâce à l'intégrateur de H(p)."])
+a(['p',"Ces valeurs sont mesurées sur la simulation du modèle tp_fig11 (5 s, pas maximal de 1 ms). À t = 5 s, la sortie vaut encore 1,0005, d'où un dépassement affiché de 0,24 % par rapport à cette valeur ; par rapport à la valeur finale théorique 1, il vaut 0,29 %. La réponse est lente et presque sans dépassement. Les pôles de la boucle fermée sont −10,6 et −1,71 ± 0,92j. Le couple de pôles complexes, bien amorti (ζ ≈ 0,88), impose la dynamique. La valeur finale vaut 1 : en asservissement, la sortie suit exactement la consigne, grâce à l'intégrateur de H(p)."])
 
 a(['h1','3. Erreurs en asservissement et en régulation'])
 a(['p',"La consigne est maintenant un échelon de 10° appliqué à t = 0. À t = 100 s, une perturbation de +1° (courant marin ou vent) s'ajoute entre l'actionneur et le navire. La simulation dure 150 s. Un Scope visu_erreur est branché à la sortie du comparateur."])
@@ -165,5 +165,6 @@ a(['li',["matlab/tp_identification.m : tracé de s(t), modèle H(p), erreur rela
  "matlab/tp_correcteur_PI.m : réponse en boucle ouverte G(p)H(p) et calcul du PI (question 9)",
  "matlab/construire_modeles_simulink.m : construit les modèles Simulink tp_fig7, tp_fig9, tp_fig11, tp_fig13, tp_fig14, tp_q10 et tp_fig16",
  "matlab/generer_captures_simulink.m : lance toutes les simulations et enregistre les schémas et les captures des Scopes dans captures/",
+ "matlab/generer_black_et_reponse.m : lieu de Black et réponse indicielle en boucle fermée sans Simulink Control Design (questions 3 à 5)",
  "python/ : scripts qui ont produit les courbes et les valeurs numériques de ce rapport"]])
 json.dump(C,open('contenu.json','w'),ensure_ascii=False,indent=0)
