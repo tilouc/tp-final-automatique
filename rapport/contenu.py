@@ -42,7 +42,7 @@ a(['cap','cap_fig7_visu_GH_p_.png',"Scope Simulink visu_GH(p), simulation de 1,4
 a(['p',"On ajoute ensuite une branche avec H2(p) = H(p) seule et un Mux pour voir les deux réponses sur le même Scope, puis on place un point d'entrée (Open-loop Input) après l'échelon et deux points de sortie (Output Measurement) après H(p) et H2(p)."])
 a(['img','schema_fig9.png',"schéma de comparaison avec et sans actionneur, points d'entrée et de sortie",500])
 a(['img','q2_scope_GH_H.png',"Scope Visu_2courbes : effet de l'actionneur sur 1,4 s",440])
-a(['cap','cap_fig9_Visu_2courbes.png',"Scope Simulink Visu_2courbes"])
+a(['cap','cap_fig9_Visu_2courbes.png',"Scope Simulink Visu_2courbes : G(p)H(p) en jaune, H(p) en bleu"])
 a(['p',"L'actionneur introduit un retard de traînage de 0,1 s : les deux réponses ont la même pente finale, mais celle de G(p)H(p) est décalée. À 1,4 s, on lit 1,05 avec l'actionneur et 1,15 sans."])
 a(['h2','2.2 Lieu de Black en boucle ouverte'])
 a(['p',"Dans Model Linearizer, on choisit Nichols Plot, on active la grille (abaque de Black) et on regroupe les deux courbes (I/O grouping > all). Un clic sur chaque courbe donne le gain et la phase au point voulu."])

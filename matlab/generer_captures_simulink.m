@@ -45,6 +45,11 @@ try
     exporter(f, fullfile(dossier,'cap_q5_step.png'));
 catch e, warning('Reponse BF non generee : %s', e.message); end
 
+% sans Simulink Control Design (linio absent) : version sans boite a outils
+if exist('linio','file') == 0
+    try, generer_black_et_reponse(); catch e, warning('Black / reponse BF : %s', e.message); end
+end
+
 % ---------------- Q6 : consigne 10 deg, perturbation +1 deg a 100 s
 simuler_et_capturer('tp_fig13', {}, dossier, 'cap_fig13');
 

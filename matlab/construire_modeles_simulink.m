@@ -44,7 +44,8 @@ m = nouveau('tp_fig16','150'); boucle(m,'pid',2); save_system(m);
 end
 
 function m = nouveau(nom,stop)
-try, close_system(nom,0); catch, end   % ferme le modele s'il etait deja ouvert
+try, close_system(nom,0); catch, end
+if isfile([nom '.slx']), delete([nom '.slx']); end   % evite l'avertissement 'shadowing'
 new_system(nom); set_param(nom,'StopTime',stop); m = nom;   % construit sans ouvrir de fenetre
 end
 function tfb(m,nom,n,d,pos)
