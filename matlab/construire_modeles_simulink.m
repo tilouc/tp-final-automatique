@@ -45,7 +45,7 @@ end
 
 function m = nouveau(nom,stop)
 try, close_system(nom,0); catch, end   % ferme le modele s'il etait deja ouvert
-new_system(nom); open_system(nom); set_param(nom,'StopTime',stop); m = nom;
+new_system(nom); set_param(nom,'StopTime',stop); m = nom;   % construit sans ouvrir de fenetre
 end
 function tfb(m,nom,n,d,pos)
 add_block('simulink/Continuous/Transfer Fcn',[m '/' nom],'Numerator',n,'Denominator',d,'Position',pos);

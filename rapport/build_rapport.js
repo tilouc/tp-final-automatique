@@ -82,7 +82,10 @@ for (const b of c) {
   else if (k === 'li') a[0].forEach(t => body.push(BUL(t)));
   else if (k === 'code') body.push(...CODE(a[0]), new Paragraph({ spacing: { after: 120 }, children: [] }));
   else if (k === 'img') body.push(...IMG(a[0], a[1], a[2]));
-  else if (k === 'cap') { if (capExiste(a[0])) body.push(...IMG(a[0], a[1], a[2] || 460, CAP)); }
+  else if (k === 'cap') {
+    const f = capExiste(a[0]) ? a[0] : a[0].replace(/\.png$/, '_trace.png');
+    if (capExiste(f)) body.push(...IMG(f, a[1], a[2] || 460, CAP));
+  }
   else if (k === 'table') body.push(...TABLE(a[0], a[1], a[2]));
   else if (k === 'q') body.push(...QUESTION(a[0], a[1]));
   else if (k === 'rep') body.push(REP(a[0] || 'Réponse'));
