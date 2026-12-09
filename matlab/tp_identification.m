@@ -9,9 +9,8 @@ K = 1;
 T = 0.25;
 num = K;
 den = [T 1 0];
-H2p = tf(num,den)
 u = ones(1,15);
-y = lsim(H2p,u,t);
+y = reponse_tf(num,den,u,t);
 figure(2); plot(t,s,'b',t,y,'r'); grid on;
 legend('s(t) reelle','y(t) modele'); xlabel('t (s)');
 

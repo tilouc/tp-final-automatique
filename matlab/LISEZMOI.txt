@@ -8,4 +8,12 @@ Captures Simulink du TP
    - cap_*_<scope>.png : donnees de chaque Scope apres simulation
    - cap_q3_black.png  : lieu de Black (generer_black_et_reponse, sans Simulink Control Design)
    - cap_q5_step.png   : reponse indicielle en boucle fermee et ses caracteristiques
-4. Pour regenerer le rapport : python3 ../rapport/contenu.py puis node ../rapport/build_rapport.js
+4. Pour regenerer le rapport, depuis le dossier rapport/ : python3 contenu.py puis node build_rapport.js
+
+Scripts des questions (sans Control System Toolbox)
+
+- tp_identification : questions 1 et 2
+- tp_analyse        : questions 3 a 8 (Black, marges, reponse en boucle fermee, erreurs, Kc critique)
+- tp_correcteur_PI  : question 9 (reglage du PI, reponse et marges)
+Ils utilisent reponse_tf.m, marges_bo.m et infos_reponse.m a la place de tf, lsim, margin et stepinfo.
+
