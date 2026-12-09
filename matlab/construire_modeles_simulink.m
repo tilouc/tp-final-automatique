@@ -1,5 +1,5 @@
 % Construit automatiquement les schemas Simulink du TP.
-% Usage : construire_modeles_simulink  (cree tp_fig7, tp_fig9, tp_fig11, tp_fig13, tp_fig14, tp_fig16)
+% Usage : construire_modeles_simulink  (cree tp_fig7, tp_fig9, tp_fig11, tp_fig13, tp_fig14, tp_q10, tp_fig16)
 function construire_modeles_simulink()
 Gnum='1'; Gden='[0.1 1]'; Hnum='1'; Hden='[0.25 1 0]';
 
@@ -30,6 +30,8 @@ m = nouveau('tp_fig11','1.4'); boucle(m,'none',0); save_system(m);
 m = nouveau('tp_fig13','150'); boucle(m,'none',1); save_system(m);
 % ---- Figure 14 : correcteur proportionnel Kc = 10
 m = nouveau('tp_fig14','150'); boucle(m,'gain',1); save_system(m);
+% ---- Question 10 : schema de la figure 13 avec le correcteur PI
+m = nouveau('tp_q10','150'); boucle(m,'pid',1); save_system(m);
 % ---- Figure 16 : PI + vagues (0.2 Hz) + derive de 5 deg
 m = nouveau('tp_fig16','150'); boucle(m,'pid',2); save_system(m);
 end

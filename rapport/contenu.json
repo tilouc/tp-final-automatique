@@ -206,6 +206,11 @@
 470
 ],
 [
+"cap",
+"cap_fig7_visu_GH_p_.png",
+"capture du Scope visu_GH(p), simulation de 1,4 s"
+],
+[
 "p",
 "On ajoute ensuite une branche avec H2(p) = H(p) seule et un Mux pour voir les deux réponses sur le même Scope, puis on place un point d'entrée (Open-loop Input) après l'échelon et deux points de sortie (Output Measurement) après H(p) et H2(p)."
 ],
@@ -220,6 +225,11 @@
 "q2_scope_GH_H.png",
 "Scope Visu_2courbes : effet de l'actionneur sur 1,4 s",
 440
+],
+[
+"cap",
+"cap_fig9_Visu_2courbes.png",
+"capture du Scope Visu_2courbes sous Simulink"
 ],
 [
 "p",
@@ -338,6 +348,11 @@
 470
 ],
 [
+"cap",
+"cap_fig11_visu_GH_p_.png",
+"capture du Scope visu_GH(p) en boucle fermée"
+],
+[
 "img",
 "q5_step_bf.png",
 "réponse indicielle en boucle fermée et ses caractéristiques",
@@ -405,6 +420,16 @@
 "q6_scope.png",
 "cap du navire (haut) et erreur ε = consigne − cap (bas)",
 470
+],
+[
+"cap",
+"cap_fig13_visu_GH_p_.png",
+"capture du Scope visu_GH(p) : cap du navire"
+],
+[
+"cap",
+"cap_fig13_visu_erreur.png",
+"capture du Scope visu_erreur"
 ],
 [
 "q",
@@ -491,6 +516,11 @@
 470
 ],
 [
+"cap",
+"cap_fig14_kc10_visu_GH_p_.png",
+"capture du Scope avec Kc = 10"
+],
+[
 "img",
 "q8_influence_kc.png",
 "influence de Kc sur la réponse à la consigne",
@@ -558,6 +588,11 @@
 "q8_kc_critique.png",
 "recherche de Kc critique : 13 (amorti), 14 (oscillations entretenues), 15 (divergent)",
 440
+],
+[
+"cap",
+"cap_fig14_kc14_visu_GH_p_.png",
+"capture du Scope avec Kc = 14 (limite de stabilité)"
 ],
 [
 "p",
@@ -639,6 +674,11 @@
 "q10_pi.png",
 "système corrigé par le PI : cap et erreur",
 470
+],
+[
+"cap",
+"cap_q10_visu_GH_p_.png",
+"capture du Scope avec le correcteur PI"
 ],
 [
 "img",
@@ -751,6 +791,11 @@
 470
 ],
 [
+"cap",
+"cap_fig16_sans_pid_visu_GH_p_.png",
+"capture du Scope sans PID (Kc = 1, Ic = 0)"
+],
+[
 "p",
 "Avant 100 s, le cap oscille autour de 10° avec une amplitude de ±0,78°. Le calcul confirme cette valeur : |H(jω)/(1 + G(jω)H(jω))| = 0,78 pour ω = 2π × 0,2 = 1,26 rad/s. Après 100 s, la dérive de 5° n'est pas compensée : le cap moyen passe à 15°, soit une erreur de −5°, et les oscillations de ±0,78° continuent."
 ],
@@ -773,6 +818,11 @@
 "q12_vagues.png",
 "avec le PI : consigne 10°, vagues 0,2 Hz et dérive de 5° à 100 s",
 470
+],
+[
+"cap",
+"cap_fig16_pi_visu_GH_p_.png",
+"capture du Scope avec le PI"
 ],
 [
 "p",
@@ -804,7 +854,8 @@
 "matlab/tp_identification.m : tracé de s(t), modèle H(p), erreur relative (questions 1 et 2)",
 "matlab/tp_analyse.m : lieu de Black, marges, réponse en boucle fermée, erreurs théoriques, Kc critique (questions 3 à 8)",
 "matlab/tp_correcteur_PI.m : réponse en boucle ouverte G(p)H(p) et calcul du PI (question 9)",
-"matlab/construire_modeles_simulink.m : construit les modèles Simulink tp_fig7, tp_fig9, tp_fig11, tp_fig13, tp_fig14 et tp_fig16",
+"matlab/construire_modeles_simulink.m : construit les modèles Simulink tp_fig7, tp_fig9, tp_fig11, tp_fig13, tp_fig14, tp_q10 et tp_fig16",
+"matlab/generer_captures_simulink.m : lance toutes les simulations et enregistre les schémas et les captures des Scopes dans captures/",
 "python/ : scripts qui ont produit les courbes et les valeurs numériques de ce rapport"
 ]
 ]

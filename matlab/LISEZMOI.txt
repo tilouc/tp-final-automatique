@@ -1,0 +1,12 @@
+Captures Simulink du TP
+
+1. Ouvrir MATLAB, se placer dans ce dossier (matlab/).
+2. Taper :  generer_captures_simulink
+3. Les modeles tp_fig7, tp_fig9, tp_fig11, tp_fig13, tp_fig14, tp_q10 et tp_fig16 sont crees,
+   simules, et les images sont ecrites dans ../captures :
+   - cap_*_schema.png : schema bloc Simulink de chaque modele
+   - cap_*_<scope>.png : capture de chaque Scope apres simulation
+   - cap_q3_black.png  : lieu de Black (linearisation, comme Model Linearizer)
+   - cap_q5_step.png   : reponse indicielle en boucle fermee avec ses caracteristiques
+4. Pour remettre les captures dans le rapport : node ../rapport/build_rapport.js
+   (ou renvoyer le dossier captures/ pour qu'il soit integre).

@@ -4,6 +4,13 @@ const { Document, Packer, Paragraph, TextRun, ImageRun, Table, TableRow, TableCe
   HeadingLevel, WidthType, ShadingType, BorderStyle, LevelFormat, Footer, PageNumber, TableOfContents, PageBreak } = require('docx');
 
 const FIG = path.join(__dirname, '..', 'figures');
+const CAP = path.join(__dirname, '..', 'captures');
+// schemas redessines remplaces par les vrais schemas Simulink quand ils existent
+const SCHEMAS = { 'schema_fig2.png': 'cap_fig7_schema.png', 'schema_fig9.png': 'cap_fig9_schema.png',
+  'schema_fig11.png': 'cap_fig11_schema.png', 'schema_fig13.png': 'cap_fig13_schema.png',
+  'schema_fig14.png': 'cap_fig14_kc10_schema.png', 'schema_fig16.png': 'cap_fig16_pi_schema.png',
+  'q3_black.png': 'cap_q3_black.png', 'q5_step_bf.png': 'cap_q5_step.png' };
+const capExiste = (f) => fs.existsSync(path.join(CAP, f));
 const FONT = 'Calibri';
 const W = 9638; // largeur utile A4 avec marges de 1134 DXA
 
@@ -30,8 +37,9 @@ const CODE = (lines) => lines.map((l, i) => new Paragraph({
   shading: { type: ShadingType.CLEAR, fill: 'F2F2F2' }, spacing: { after: 0, before: i === 0 ? 80 : 0 },
   indent: { left: 200 } }));
 let figN = 0;
-function IMG(file, caption, wpx = 520) {
-  const buf = fs.readFileSync(path.join(FIG, file));
+function IMG(file, caption, wpx = 520, dir = FIG) {
+  if (dir === FIG && SCHEMAS[file] && capExiste(SCHEMAS[file])) { file = SCHEMAS[file]; dir = CAP; }
+  const buf = fs.readFileSync(path.join(dir, file));
   const w = buf.readUInt32BE(16), h = buf.readUInt32BE(20);
   figN++;
   return [
@@ -74,6 +82,7 @@ for (const b of c) {
   else if (k === 'li') a[0].forEach(t => body.push(BUL(t)));
   else if (k === 'code') body.push(...CODE(a[0]), new Paragraph({ spacing: { after: 120 }, children: [] }));
   else if (k === 'img') body.push(...IMG(a[0], a[1], a[2]));
+  else if (k === 'cap') { if (capExiste(a[0])) body.push(...IMG(a[0], a[1], a[2] || 460, CAP)); }
   else if (k === 'table') body.push(...TABLE(a[0], a[1], a[2]));
   else if (k === 'q') body.push(...QUESTION(a[0], a[1]));
   else if (k === 'rep') body.push(REP(a[0] || 'Réponse'));
