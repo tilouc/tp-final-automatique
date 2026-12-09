@@ -9,7 +9,7 @@
 ],
 [
 "p",
-"Tous les calculs et toutes les simulations ont été refaits avec les mêmes valeurs que dans l'énoncé. Les scripts MATLAB utilisés sont recopiés dans le rapport et fournis en annexe (dossier matlab). Un script construit automatiquement les schémas Simulink des figures 7, 9, 11, 13, 14 et 16 de l'énoncé, ce qui permet de rejouer chaque question sans avoir à placer les blocs à la main. Les schémas, les Scopes, le lieu de Black et la réponse indicielle en boucle fermée viennent de nos simulations sous MATLAB et Simulink R2026b. Les autres courbes (identification, comparaisons entre correcteurs) ont été tracées à partir des mêmes fonctions de transfert, avec un pas de 0,01 s pour les simulations de 150 s. Tous les scripts sont fournis en annexe."
+"Tous les calculs et toutes les simulations ont été refaits avec les mêmes valeurs que dans l'énoncé. Les scripts MATLAB utilisés sont recopiés dans le rapport et fournis en annexe (dossier matlab). Un script construit automatiquement les schémas Simulink des figures 7, 9, 11, 13, 14 et 16 de l'énoncé, ce qui permet de rejouer chaque question sans avoir à placer les blocs à la main. Les schémas, les Scopes, le lieu de Black et la réponse indicielle en boucle fermée viennent de mes simulations sous MATLAB et Simulink R2026b. Les autres courbes (identification, comparaisons entre correcteurs) ont été tracées à partir des mêmes fonctions de transfert, avec un pas de 0,01 s pour les simulations de 150 s. Tous les scripts sont fournis en annexe."
 ],
 [
 "h1",
@@ -241,7 +241,7 @@
 ],
 [
 "p",
-"Dans Model Linearizer, on choisit Nichols Plot, on active la grille (abaque de Black) et on regroupe les deux courbes (I/O grouping > all). Un clic sur chaque courbe donne le gain et la phase au point voulu. La boîte à outils Simulink Control Design (Model Linearizer) n'étant pas installée sur notre poste, le lieu de Black a été tracé avec le script generer_black_et_reponse.m. Ce script lit G(p) et H(p) directement dans le modèle tp_fig9 et calcule leur réponse en fréquence, ce qui donne le même lieu que Nichols Plot."
+"Dans Model Linearizer, on choisit Nichols Plot, on active la grille (abaque de Black) et on regroupe les deux courbes (I/O grouping > all). Un clic sur chaque courbe donne le gain et la phase au point voulu. La boîte à outils Simulink Control Design (Model Linearizer) n'étant pas installée sur mon poste, le lieu de Black a été tracé avec le script generer_black_et_reponse.m. Ce script lit G(p) et H(p) directement dans le modèle tp_fig9 et calcule leur réponse en fréquence, ce qui donne le même lieu que Nichols Plot."
 ],
 [
 "img",
@@ -678,7 +678,7 @@
 ],
 [
 "p",
-"Remarque : si le cours utilise plutôt la règle de Ziegler-Nichols en boucle ouverte (Kp = 0,9/(kτ), Ti = 3,3τ), on obtient Kc = 2,57 et Ti = 1,16 s, soit Ic = Kc/Ti = 2,23 en forme parallèle. Les deux réglages donnent un comportement proche. Nous gardons le premier parce qu'il correspond exactement à l'écriture du PI donnée dans l'énoncé."
+"Remarque : si le cours utilise plutôt la règle de Ziegler-Nichols en boucle ouverte (Kp = 0,9/(kτ), Ti = 3,3τ), on obtient Kc = 2,57 et Ti = 1,16 s, soit Ic = Kc/Ti = 2,23 en forme parallèle. Les deux réglages donnent un comportement proche. Je garde le premier parce qu'il correspond exactement à l'écriture du PI donnée dans l'énoncé."
 ],
 [
 "p",

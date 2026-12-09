@@ -97,7 +97,7 @@ const cover = [
   new Paragraph({ spacing: { before: 600 }, alignment: AlignmentType.CENTER, children: [new TextRun({ text: 'Compte rendu de TP', size: 32 })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 200 }, children: [new TextRun({ text: 'Automatique continue', size: 52, bold: true })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: "Asservissement en position du pilote automatique d'un navire", size: 26, italics: true })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 1600 }, children: [new TextRun({ text: 'Binôme / trinôme : ____________________   ____________________   ____________________', size: 22 })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 1600 }, children: [new TextRun({ text: 'Réalisé par : ', size: 24 }), new TextRun({ text: 'CAMARA Serge Louis Klondie', size: 24, bold: true })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 200 }, children: [new TextRun({ text: 'Groupe : ________      Date : ________      Enseignant : ____________________', size: 22 })] }),
   new Paragraph({ children: [new PageBreak()] }),
 ];
