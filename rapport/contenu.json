@@ -9,7 +9,7 @@
 ],
 [
 "p",
-"Tous les calculs et toutes les simulations ont été refaits avec les mêmes valeurs que dans l'énoncé. Les scripts MATLAB utilisés sont recopiés dans le rapport et fournis en annexe (dossier matlab). Un script construit automatiquement les schémas Simulink des figures 7, 9, 11, 13, 14 et 16 de l'énoncé, ce qui permet de rejouer chaque question sans avoir à placer les blocs à la main. Les schémas, les Scopes, le lieu de Black et la réponse indicielle en boucle fermée viennent de mes simulations sous MATLAB et Simulink R2026b. Les autres courbes (identification, comparaisons entre correcteurs) ont été tracées à partir des mêmes fonctions de transfert, avec un pas de 0,01 s pour les simulations de 150 s. Tous les scripts sont fournis en annexe."
+"Les calculs et les simulations reprennent les valeurs de l'énoncé. Les schémas, les Scopes, le lieu de Black et la réponse indicielle en boucle fermée viennent de mes simulations sous MATLAB et Simulink R2026b. Un script construit les schémas Simulink des figures 7, 9, 11, 13, 14 et 16 de l'énoncé, ce qui permet de rejouer chaque question sans replacer les blocs à la main. Les autres courbes (identification, comparaisons entre correcteurs) sont tracées à partir des mêmes fonctions de transfert, avec un pas de 0,01 s pour les simulations de 150 s. Les scripts sont listés en annexe."
 ],
 [
 "h1",
@@ -22,10 +22,10 @@
 [
 "code",
 [
-"t = 0:0.1:1.4 ;          % t varie de 0 à 1,4 s avec un pas de 0,1",
+"t = 0:0.1:1.4 ;",
 "s = [0 0.0176 0.0624 0.1252 0.2004 0.2838 0.3726 0.4652 0.5602 ...",
 "     0.6568 0.7546 0.853 0.952 1.0514 1.151] ;",
-"plot(t,s) ;               % tracé de s = f(t)",
+"plot(t,s) ;",
 "grid on ;"
 ]
 ],
@@ -85,9 +85,9 @@
 "K = 1 ;",
 "T = 0.25 ;",
 "num = K ;",
-"den = [T 1 0] ;          % T p² + p",
+"den = [T 1 0] ;",
 "H2p = tf(num,den) ;",
-"u = ones(1,15) ;          % échelon unitaire",
+"u = ones(1,15) ;",
 "y = lsim(H2p,u,t) ;",
 "plot(t,s,'b',t,y,'r') ;",
 "erreur = abs(s-y')./s*100",
@@ -200,8 +200,8 @@
 "On réalise le schéma de la figure 2 de l'énoncé : échelon (Step time = 0, Initial value = 0, Final value = 1), deux blocs Transfer Fcn et un Scope. La durée de simulation passe de 10 s à 1,4 s."
 ],
 [
-"img",
-"schema_fig2.png",
+"cap",
+"cap_fig7_schema.png",
 "schéma bloc Simulink en boucle ouverte",
 470
 ],
@@ -215,8 +215,8 @@
 "On ajoute ensuite une branche avec H2(p) = H(p) seule et un Mux pour voir les deux réponses sur le même Scope, puis on place un point d'entrée (Open-loop Input) après l'échelon et deux points de sortie (Output Measurement) après H(p) et H2(p)."
 ],
 [
-"img",
-"schema_fig9.png",
+"cap",
+"cap_fig9_schema.png",
 "schéma de comparaison avec et sans actionneur, points d'entrée et de sortie",
 500
 ],
@@ -241,11 +241,11 @@
 ],
 [
 "p",
-"Dans Model Linearizer, on choisit Nichols Plot, on active la grille (abaque de Black) et on regroupe les deux courbes (I/O grouping > all). Un clic sur chaque courbe donne le gain et la phase au point voulu. La boîte à outils Simulink Control Design (Model Linearizer) n'étant pas installée sur mon poste, le lieu de Black a été tracé avec le script generer_black_et_reponse.m. Ce script lit G(p) et H(p) directement dans le modèle tp_fig9 et calcule leur réponse en fréquence, ce qui donne le même lieu que Nichols Plot."
+"L'énoncé prévoit de tracer le lieu avec Model Linearizer (Nichols Plot). Cette application fait partie de Simulink Control Design, qui n'est pas installé sur mon poste. J'ai donc tracé le lieu de Black avec le script generer_black_et_reponse.m : il lit G(p) et H(p) dans le modèle tp_fig9 et calcule leur réponse en fréquence. Le lieu obtenu est le même que celui de Nichols Plot, et le script relève directement le gain à −180° et la phase à 0 dB."
 ],
 [
-"img",
-"q3_black.png",
+"cap",
+"cap_q3_black.png",
 "lieux de Black de H(p) et de G(p)H(p)",
 470
 ],
@@ -339,11 +339,11 @@
 ],
 [
 "p",
-"On referme la boucle avec un retour unitaire et un comparateur (bloc Sum réglé sur |+−), puis on trace la réponse indicielle. Sans Model Linearizer, on la simule directement avec le modèle et on mesure ses caractéristiques avec les réglages de la figure 12 de l'énoncé : temps de réponse à 5 %, temps de montée de 10 % à 90 %."
+"On referme la boucle avec un retour unitaire et un comparateur (bloc Sum réglé sur |+−), puis on trace la réponse indicielle. Sans Model Linearizer, je la simule directement avec le modèle et je mesure ses caractéristiques avec les réglages de la figure 12 de l'énoncé : temps de réponse à 5 %, temps de montée de 10 % à 90 %."
 ],
 [
-"img",
-"schema_fig11.png",
+"cap",
+"cap_fig11_schema.png",
 "schéma Simulink du système bouclé",
 470
 ],
@@ -353,8 +353,8 @@
 "Scope Simulink visu_GH(p) en boucle fermée"
 ],
 [
-"img",
-"q5_step_bf.png",
+"cap",
+"cap_q5_step.png",
 "réponse indicielle en boucle fermée et ses caractéristiques",
 440
 ],
@@ -410,8 +410,8 @@
 "La consigne est maintenant un échelon de 10° appliqué à t = 0. À t = 100 s, une perturbation de +1° (courant marin ou vent) s'ajoute entre l'actionneur et le navire. La simulation dure 150 s. Un Scope visu_erreur est branché à la sortie du comparateur."
 ],
 [
-"img",
-"schema_fig13.png",
+"cap",
+"cap_fig13_schema.png",
 "schéma Simulink pour l'étude des erreurs",
 500
 ],
@@ -447,7 +447,7 @@
 ],
 [
 "p",
-"En asservissement, l'erreur retombe à 0 en quelques secondes et y reste jusqu'à 100 s. En régulation, le cap monte de 10° à 11° et l'erreur se stabilise à −1°. La perturbation n'est pas rejetée."
+"En asservissement, l'erreur retombe à 0 en quelques secondes et y reste jusqu'à 100 s. En régulation, le cap monte de 10° à 11° et l'erreur se stabilise à −1° : la perturbation n'est pas rejetée."
 ],
 [
 "q",
@@ -504,8 +504,8 @@
 "On insère un gain Kc = 10 entre le comparateur et l'actionneur."
 ],
 [
-"img",
-"schema_fig14.png",
+"cap",
+"cap_fig14_kc10_schema.png",
 "système corrigé par un gain Kc",
 500
 ],
@@ -611,7 +611,7 @@
 ],
 [
 "p",
-"En augmentant Kc dans Simulink, on obtient des oscillations entretenues pour **Kc critique = 14**. Leur période vaut 0,99 s, soit une pulsation de 6,32 rad/s. Au-delà de 14, elles divergent."
+"En augmentant Kc dans Simulink, on obtient des oscillations entretenues pour Kc critique = 14. Leur période vaut 0,99 s, soit une pulsation de 6,32 rad/s. Au-delà de 14, elles divergent."
 ],
 [
 "p",
@@ -629,7 +629,7 @@
 "code",
 [
 "num = 1 ;",
-"den = [0.025 0.35 1 0] ;     % (0,1p + 1)(0,25p² + p)",
+"den = [0.025 0.35 1 0] ;",
 "H2p = tf(num,den) ;",
 "u = ones(1,15) ;",
 "y = lsim(H2p,u,t) ;",
@@ -784,7 +784,7 @@
 ],
 [
 "p",
-"Le prix à payer est un dépassement de 43 % sur un échelon de consigne et une marge de phase réduite à 36,6°. Pour un changement de cap de 10°, le navire dépasserait donc jusqu'à 14,3°. Si ce dépassement gêne, on peut baisser Kc ou Ic de 20 à 30 %, quitte à rendre la réponse un peu plus lente. L'erreur statique nulle en régulation reste garantie tant qu'Ic n'est pas nul."
+"Ce correcteur donne cependant un dépassement de 43 % sur un échelon de consigne, et la marge de phase tombe à 36,6°. Pour un changement de cap de 10°, le navire dépasserait donc jusqu'à 14,3°. Si ce dépassement gêne, on peut baisser Kc ou Ic de 20 à 30 %, quitte à rendre la réponse un peu plus lente. L'erreur statique nulle en régulation reste garantie tant qu'Ic n'est pas nul."
 ],
 [
 "h2",
@@ -795,8 +795,8 @@
 "On ajoute un Signal Generator (sinus, amplitude 1, fréquence 0,2 Hz, unités en Hertz) pour représenter les vagues. Le courant fait maintenant dériver le navire de 5° : Step1 a une valeur finale de 5, appliquée à t = 100 s comme dans la partie 3."
 ],
 [
-"img",
-"schema_fig16.png",
+"cap",
+"cap_fig16_pi_schema.png",
 "schéma Simulink du système complet",
 500
 ],

@@ -1,15 +1,10 @@
-% Q3/Q4 et Q5 sans Simulink Control Design (pas de linio/linearize) :
-%  - lieu de Black calcule a partir des fonctions de transfert lues dans le modele tp_fig9
-%  - reponse indicielle en boucle fermee simulee avec le modele tp_fig11 (Scope visu_GH(p))
-% Usage : generer_black_et_reponse   (apres construire_modeles_simulink)
 function generer_black_et_reponse()
 ici = fileparts(mfilename('fullpath')); cd(ici);
 dossier = fullfile(ici,'..','captures'); if ~exist(dossier,'dir'), mkdir(dossier); end
 
-% ---------- Q3 / Q4 : lieu de Black de H(p) et G(p)H(p)
 load_system('tp_fig9');
-nG = str2num(get_param('tp_fig9/G(p)','Numerator')); dG = str2num(get_param('tp_fig9/G(p)','Denominator')); %#ok<ST2NM>
-nH = str2num(get_param('tp_fig9/H(p)','Numerator')); dH = str2num(get_param('tp_fig9/H(p)','Denominator')); %#ok<ST2NM>
+nG = str2num(get_param('tp_fig9/G(p)','Numerator')); dG = str2num(get_param('tp_fig9/G(p)','Denominator'));
+nH = str2num(get_param('tp_fig9/H(p)','Numerator')); dH = str2num(get_param('tp_fig9/H(p)','Denominator'));
 w = logspace(-1, 2.5, 6000); s = 1j*w;
 H  = polyval(nH,s)./polyval(dH,s);
 GH = polyval(nG,s)./polyval(dG,s).*H;
@@ -33,7 +28,6 @@ fprintf('Q3  H  : phase a 0 dB = %.2f deg (wc = %.3f rad/s), pas de passage a -1
 fprintf('Q3  GH : gain a -180 deg = %.2f dB (w = %.3f rad/s), phase a 0 dB = %.2f deg (wc = %.3f rad/s)\n', G2, w2, ph2, wc2);
 fprintf('Q4  H  : MG = %g dB, Mphi = %.1f deg | GH : MG = %.1f dB, Mphi = %.1f deg\n', MG1, Mp1, MG2, Mp2);
 
-% ---------- Q5 : reponse indicielle en boucle fermee (simulation Simulink)
 load_system('tp_fig11');
 set_param('tp_fig11','StopTime','5');
 blk = 'tp_fig11/visu_GH(p)';
