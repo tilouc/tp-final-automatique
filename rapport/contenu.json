@@ -208,7 +208,7 @@
 [
 "cap",
 "cap_fig7_visu_GH_p_.png",
-"capture du Scope visu_GH(p), simulation de 1,4 s"
+"Scope Simulink visu_GH(p), simulation de 1,4 s"
 ],
 [
 "p",
@@ -229,7 +229,7 @@
 [
 "cap",
 "cap_fig9_Visu_2courbes.png",
-"capture du Scope Visu_2courbes sous Simulink"
+"Scope Simulink Visu_2courbes"
 ],
 [
 "p",
@@ -350,7 +350,7 @@
 [
 "cap",
 "cap_fig11_visu_GH_p_.png",
-"capture du Scope visu_GH(p) en boucle fermée"
+"Scope Simulink visu_GH(p) en boucle fermée"
 ],
 [
 "img",
@@ -424,12 +424,12 @@
 [
 "cap",
 "cap_fig13_visu_GH_p_.png",
-"capture du Scope visu_GH(p) : cap du navire"
+"Scope Simulink visu_GH(p) : cap du navire"
 ],
 [
 "cap",
 "cap_fig13_visu_erreur.png",
-"capture du Scope visu_erreur"
+"Scope Simulink visu_erreur"
 ],
 [
 "q",
@@ -518,7 +518,12 @@
 [
 "cap",
 "cap_fig14_kc10_visu_GH_p_.png",
-"capture du Scope avec Kc = 10"
+"Scope Simulink visu_GH(p) avec Kc = 10"
+],
+[
+"cap",
+"cap_fig14_kc10_visu_erreur.png",
+"Scope Simulink visu_erreur avec Kc = 10"
 ],
 [
 "img",
@@ -591,8 +596,18 @@
 ],
 [
 "cap",
+"cap_fig14_kc13_visu_GH_p_.png",
+"Scope Simulink avec Kc = 13 : oscillations amorties"
+],
+[
+"cap",
 "cap_fig14_kc14_visu_GH_p_.png",
-"capture du Scope avec Kc = 14 (limite de stabilité)"
+"Scope Simulink avec Kc = 14 : oscillations entretenues (limite de stabilité)"
+],
+[
+"cap",
+"cap_fig14_kc15_visu_GH_p_.png",
+"Scope Simulink avec Kc = 15 : oscillations divergentes"
 ],
 [
 "p",
@@ -670,6 +685,12 @@
 "On insère un bloc PID Controller avec Proportional = 2,29, Integral = 1,22 et Derivative = 0, puis on relance la simulation de la partie 3 (consigne 10°, perturbation +1° à 100 s)."
 ],
 [
+"cap",
+"cap_q10_schema.png",
+"schéma Simulink avec le correcteur PID Controller (D = 0)",
+500
+],
+[
 "img",
 "q10_pi.png",
 "système corrigé par le PI : cap et erreur",
@@ -678,7 +699,12 @@
 [
 "cap",
 "cap_q10_visu_GH_p_.png",
-"capture du Scope avec le correcteur PI"
+"Scope Simulink visu_GH(p) avec le correcteur PI"
+],
+[
+"cap",
+"cap_q10_visu_erreur.png",
+"Scope Simulink visu_erreur avec le correcteur PI"
 ],
 [
 "img",
@@ -793,7 +819,7 @@
 [
 "cap",
 "cap_fig16_sans_pid_visu_GH_p_.png",
-"capture du Scope sans PID (Kc = 1, Ic = 0)"
+"Scope Simulink sans PID (Kc = 1, Ic = 0)"
 ],
 [
 "p",
@@ -822,7 +848,7 @@
 [
 "cap",
 "cap_fig16_pi_visu_GH_p_.png",
-"capture du Scope avec le PI"
+"Scope Simulink avec le PI"
 ],
 [
 "p",

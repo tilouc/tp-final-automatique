@@ -88,7 +88,7 @@ for i = 1:numel(scopes)
             'DataLoggingSaveFormat','Structure With Time');
     end
 end
-out = sim(m,'ReturnWorkspaceOutputs','on');
+out = sim(m,'ReturnWorkspaceOutputs','on','MaxStep','0.01');   % pas fin : courbes lisses
 for i = 1:numel(scopes)
     nomScope = get_param(scopes{i},'Name');
     base = fullfile(dossier, sprintf('%s_%s', prefixe, matlab.lang.makeValidName(nomScope)));
