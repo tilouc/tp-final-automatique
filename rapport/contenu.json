@@ -1,0 +1,894 @@
+[
+[
+"h1",
+"Introduction"
+],
+[
+"p",
+"Dans ce TP, on étudie le pilote automatique d'un navire. Le but est de contrôler le cap du bateau en agissant sur le safran. Je suis les étapes de l'énoncé dans l'ordre : identification, analyse temporelle et fréquentielle, puis correction."
+],
+[
+"p",
+"J'ai utilisé les valeurs de l'énoncé. Les schémas, les Scopes, le lieu de Black et la réponse en boucle fermée viennent de mes simulations sous MATLAB et Simulink R2026b. J'ai écrit un script qui construit les schémas des figures 7, 9, 11, 13, 14 et 16. Comme ça, je peux relancer chaque question sans replacer les blocs à la main. Les autres courbes (identification, comparaison des correcteurs) utilisent les mêmes fonctions de transfert, avec un pas de 0,01 s sur 150 s. La liste des scripts est en annexe."
+],
+[
+"h1",
+"1. Identification du système"
+],
+[
+"p",
+"L'énoncé donne les mesures d'un essai en boucle ouverte, avec un échelon de 1 en entrée. Je commence par tracer s(t) avec ce script (fichier tp_identification.m)."
+],
+[
+"code",
+[
+"t = 0:0.1:1.4 ;",
+"s = [0 0.0176 0.0624 0.1252 0.2004 0.2838 0.3726 0.4652 0.5602 ...",
+"     0.6568 0.7546 0.853 0.952 1.0514 1.151] ;",
+"plot(t,s) ;",
+"grid on ;"
+]
+],
+[
+"img",
+"q0_reponse.png",
+"réponse indicielle mesurée en boucle ouverte",
+440
+],
+[
+"p",
+"La sortie ne se stabilise jamais. Elle démarre en douceur, puis elle monte en ligne droite. C'est le comportement d'un intégrateur. Je garde donc le modèle proposé par l'énoncé :"
+],
+[
+"eq",
+"H(p) = K / [ p (1 + T p)ⁿ ]"
+],
+[
+"p",
+"Quand t devient grand, la réponse de ce modèle suit une droite : s(t) ≈ K (t − nT). La pente de cette droite donne K. Le point où elle coupe l'axe des temps donne nT. La partie courbe au début dure environ 0,3 s, ce qui colle avec un seul pôle (n = 1). Le dénominateur [T 1 0] de l'énoncé va aussi dans ce sens."
+],
+[
+"img",
+"q1_asymptote.png",
+"tracé de l'asymptote (Insert > Line) et lecture de T",
+440
+],
+[
+"p",
+"Avec ginput(2) sur les derniers points, je lis une pente de 0,993 s⁻¹ et une intersection à t = 0,241 s. J'arrondis à K = 1 et T = 0,25 s. Pour vérifier n = 1, je calcule s(T) = K·T·e⁻¹ = 0,092. La mesure à 0,25 s donne 0,094, donc ça correspond. J'ai aussi fait une régression par moindres carrés sur les 15 points : elle donne K = 1,0002 et T = 0,2502 s. C'est la même chose que la lecture sur le graphe."
+],
+[
+"q",
+"1",
+[
+"Déterminer votre fonction de transfert, appelée H(p), ainsi identifiée."
+]
+],
+[
+"rep"
+],
+[
+"eq",
+"H(p) = 1 / [ p (1 + 0,25 p) ] = 1 / (0,25 p² + p)"
+],
+[
+"p",
+"Soit K = 1 et T = 0,25 s, avec n = 1."
+],
+[
+"p",
+"Pour vérifier ce modèle, je simule sa réponse à un échelon avec lsim et je la trace sur la même figure que la mesure. Ensuite je calcule l'erreur relative en chaque point."
+],
+[
+"code",
+[
+"K = 1 ;",
+"T = 0.25 ;",
+"num = K ;",
+"den = [T 1 0] ;",
+"H2p = tf(num,den) ;",
+"u = ones(1,15) ;",
+"y = lsim(H2p,u,t) ;",
+"plot(t,s,'b',t,y,'r') ;",
+"erreur = abs(s-y')./s*100",
+"plot(t,erreur)"
+]
+],
+[
+"img",
+"q1_comparaison.png",
+"réponse mesurée s(t) (bleu) et réponse du modèle y(t) (rouge)",
+440
+],
+[
+"img",
+"q2_erreur.png",
+"erreur relative entre le modèle et la mesure",
+440
+],
+[
+"q",
+"2",
+[
+"En étudiant le tracé de l'erreur, pouvez-vous valider votre modèle ?"
+]
+],
+[
+"rep"
+],
+[
+"p",
+"Oui, le modèle est bon. L'erreur moyenne est de 0,03 %. La plus grande erreur est de 0,11 %, au tout début (t = 0,1 s), là où le signal est très petit. On est bien en dessous des 5 % demandés. À l'œil, on ne voit pas la différence entre les deux courbes."
+],
+[
+"p",
+"En t = 0, le calcul fait 0/0 et MATLAB affiche NaN. Je n'ai pas compté ce point dans la moyenne. Ça ne change pas la conclusion."
+],
+[
+"table",
+[
+"t (s)",
+"0,1",
+"0,2",
+"0,3",
+"0,5",
+"0,8",
+"1,0",
+"1,4"
+],
+[
+[
+"s(t) mesurée",
+"0,0176",
+"0,0624",
+"0,1252",
+"0,2838",
+"0,5602",
+"0,7546",
+"1,151"
+],
+[
+"y(t) modèle",
+"0,0176",
+"0,0623",
+"0,1253",
+"0,2838",
+"0,5602",
+"0,7546",
+"1,1509"
+],
+[
+"erreur (%)",
+"0,11",
+"0,11",
+"0,08",
+"0,02",
+"0,005",
+"0,008",
+"0,007"
+]
+],
+[
+1838,
+1100,
+1100,
+1100,
+1100,
+1100,
+1100,
+1200
+]
+],
+[
+"h1",
+"2. Analyse temporelle et fréquentielle"
+],
+[
+"h2",
+"2.1 Ajout de l'actionneur G(p)"
+],
+[
+"p",
+"On ajoute maintenant l'actionneur du safran, placé avant H(p) :"
+],
+[
+"eq",
+"G(p) = 1 / (1 + 0,1 p)"
+],
+[
+"p",
+"Je fais le schéma de la figure 2 : un échelon (Step time = 0, Initial value = 0, Final value = 1), deux blocs Transfer Fcn et un Scope. Je règle la durée de simulation sur 1,4 s au lieu de 10 s."
+],
+[
+"cap",
+"cap_fig7_schema.png",
+"schéma bloc Simulink en boucle ouverte",
+470
+],
+[
+"cap",
+"cap_fig7_visu_GH_p_.png",
+"Scope Simulink visu_GH(p), simulation de 1,4 s"
+],
+[
+"p",
+"J'ajoute ensuite une deuxième branche avec H2(p) = H(p) seule, et un Mux pour voir les deux courbes sur le même Scope. Je place aussi un point d'entrée (Open-loop Input) après l'échelon et deux points de sortie (Output Measurement) après H(p) et H2(p)."
+],
+[
+"cap",
+"cap_fig9_schema.png",
+"schéma de comparaison avec et sans actionneur, points d'entrée et de sortie",
+500
+],
+[
+"img",
+"q2_scope_GH_H.png",
+"Scope Visu_2courbes : effet de l'actionneur sur 1,4 s",
+440
+],
+[
+"cap",
+"cap_fig9_Visu_2courbes.png",
+"Scope Simulink Visu_2courbes : G(p)H(p) en jaune, H(p) en bleu"
+],
+[
+"p",
+"L'actionneur ajoute un retard de 0,1 s. Les deux courbes finissent avec la même pente, mais celle de G(p)H(p) est décalée vers la droite. À 1,4 s, on lit 1,05 avec l'actionneur et 1,15 sans."
+],
+[
+"h2",
+"2.2 Lieu de Black en boucle ouverte"
+],
+[
+"p",
+"L'énoncé demande d'utiliser Model Linearizer (Nichols Plot). Cet outil vient de Simulink Control Design, que je n'ai pas sur mon ordinateur. J'ai donc tracé le lieu de Black avec mon script generer_black_et_reponse.m. Il lit G(p) et H(p) dans le modèle tp_fig9 et calcule leur réponse en fréquence. On obtient le même lieu qu'avec Nichols Plot, et le script donne directement le gain à −180° et la phase à 0 dB."
+],
+[
+"cap",
+"cap_q3_black.png",
+"lieux de Black de H(p) et de G(p)H(p)",
+470
+],
+[
+"q",
+"3",
+[
+"Donner pour chacun des deux systèmes :",
+"- la valeur obtenue pour le gain en dB lorsque la phase est à −180°",
+"- la valeur obtenue pour la phase en ° lorsque le gain est à 0 dB."
+]
+],
+[
+"rep"
+],
+[
+"table",
+[
+"Système",
+"Gain à φ = −180°",
+"Phase à 0 dB"
+],
+[
+[
+"H(p)",
+"pas de point (−∞ dB)",
+"−103,7° (ω = 0,97 rad/s)"
+],
+[
+"G(p)H(p)",
+"−22,9 dB (ω = 6,32 rad/s)",
+"−109,1° (ω = 0,97 rad/s)"
+]
+],
+[
+2600,
+3519,
+3519
+]
+],
+[
+"p",
+"Pour H(p), la phase vaut φ(ω) = −90° − arctan(0,25ω). Elle s'approche de −180° quand ω devient très grand, mais elle ne l'atteint jamais. Le lieu ne coupe donc pas l'axe −180°. Pour G(p)H(p), on cherche −90° − arctan(0,25ω) − arctan(0,1ω) = −180°. Ça donne 0,025ω² = 1, donc ω = √40 = 6,32 rad/s. À cette pulsation, le module vaut 1/14, soit −22,9 dB."
+],
+[
+"q",
+"4",
+[
+"Donner pour chacun des deux systèmes la valeur de la marge de gain et la valeur de la marge de phase. Que notez-vous comme différence ? Expliquez pourquoi."
+]
+],
+[
+"rep"
+],
+[
+"table",
+[
+"Système",
+"Marge de gain",
+"Marge de phase"
+],
+[
+[
+"H(p)",
+"infinie",
+"76,3°"
+],
+[
+"G(p)H(p)",
+"22,9 dB (facteur 14)",
+"70,9°"
+]
+],
+[
+2600,
+3519,
+3519
+]
+],
+[
+"p",
+"Les deux marges sont moins bonnes avec l'actionneur. Son pôle en −10 rad/s ajoute un déphasage de −arctan(0,1ω). À la pulsation de coupure (0,97 rad/s), on perd 5,5°, donc la marge de phase passe de 76,3° à 70,9°. Le plus important, c'est que la phase peut maintenant descendre sous −180°. Le lieu coupe l'axe à 6,32 rad/s, et la marge de gain n'est plus infinie."
+],
+[
+"p",
+"En pratique, H(p) seul en boucle fermée est un second ordre : il reste stable quel que soit le gain. Avec l'actionneur, on passe au troisième ordre, et le système devient instable si on multiplie le gain de boucle par 14. Si on oubliait l'actionneur, on croirait le système plus stable qu'il ne l'est."
+],
+[
+"h2",
+"2.3 Réponse temporelle en boucle fermée"
+],
+[
+"p",
+"Je ferme la boucle avec un retour unitaire et un comparateur (bloc Sum réglé sur |+−), puis je trace la réponse à un échelon. Comme je n'ai pas Model Linearizer, je simule directement le modèle. Je mesure les caractéristiques avec les réglages de la figure 12 : temps de réponse à 5 % et temps de montée de 10 % à 90 %."
+],
+[
+"cap",
+"cap_fig11_schema.png",
+"schéma Simulink du système bouclé",
+470
+],
+[
+"cap",
+"cap_fig11_visu_GH_p_.png",
+"Scope Simulink visu_GH(p) en boucle fermée"
+],
+[
+"cap",
+"cap_q5_step.png",
+"réponse indicielle en boucle fermée et ses caractéristiques",
+440
+],
+[
+"q",
+"5",
+[
+"Relever toutes les caractéristiques temporelles de cette réponse : rise time (10 % à 90 %), settling time (5 %), steady state (valeur finale)."
+]
+],
+[
+"rep"
+],
+[
+"table",
+[
+"Caractéristique",
+"Valeur"
+],
+[
+[
+"Rise time (de 10 % à 90 %)",
+"1,46 s"
+],
+[
+"Settling time (5 %)",
+"2,10 s"
+],
+[
+"Steady state",
+"1"
+],
+[
+"Dépassement",
+"0,29 % (pic à 1,003 à t = 3,5 s)"
+]
+],
+[
+4819,
+4819
+]
+],
+[
+"p",
+"J'ai mesuré ces valeurs sur la simulation du modèle tp_fig11 (5 s, pas maximal de 1 ms). À t = 5 s, la sortie vaut encore 1,0005. MATLAB calcule donc un dépassement de 0,24 % par rapport à cette valeur. Par rapport à la vraie valeur finale, qui est 1, il est de 0,29 %. La réponse est lente et ne dépasse presque pas. Les pôles en boucle fermée sont −10,6 et −1,71 ± 0,92j. Ce sont les deux pôles complexes qui fixent la vitesse, et ils sont bien amortis (ζ ≈ 0,88). La valeur finale est 1 : la sortie suit exactement la consigne, grâce à l'intégrateur de H(p)."
+],
+[
+"h1",
+"3. Erreurs en asservissement et en régulation"
+],
+[
+"p",
+"La consigne est maintenant un échelon de 10° à t = 0. À t = 100 s, une perturbation de +1° (un courant ou du vent) arrive entre l'actionneur et le navire. La simulation dure 150 s. J'ai branché un Scope visu_erreur à la sortie du comparateur."
+],
+[
+"cap",
+"cap_fig13_schema.png",
+"schéma Simulink pour l'étude des erreurs",
+500
+],
+[
+"img",
+"q6_scope.png",
+"cap du navire (haut) et erreur ε = consigne − cap (bas)",
+470
+],
+[
+"cap",
+"cap_fig13_visu_GH_p_.png",
+"Scope Simulink visu_GH(p) : cap du navire"
+],
+[
+"cap",
+"cap_fig13_visu_erreur.png",
+"Scope Simulink visu_erreur"
+],
+[
+"q",
+"6",
+[
+"À partir du Scope : identifier l'intervalle de temps correspondant à l'asservissement et celui correspondant à la régulation ; déterminer graphiquement la valeur de l'erreur finale en asservissement et en régulation."
+]
+],
+[
+"rep"
+],
+[
+"p",
+"De 0 à 100 s, seule la consigne change, c'est l'asservissement. De 100 à 150 s, la consigne ne bouge plus et c'est la perturbation qui agit, c'est la régulation."
+],
+[
+"p",
+"En asservissement, l'erreur revient à 0 en quelques secondes et reste à 0 jusqu'à 100 s. En régulation, le cap passe de 10° à 11° et l'erreur reste à −1°. Le système ne corrige pas la perturbation."
+],
+[
+"q",
+"7",
+[
+"Calculer de manière théorique la valeur finale de l'erreur en asservissement (consigne de 10) et la valeur finale de l'erreur en régulation (perturbation de 1). Que concluez-vous sur le fonctionnement du système ?"
+]
+],
+[
+"rep"
+],
+[
+"p",
+"On note E(p) la consigne, D(p) la perturbation et ε(p) = E(p) − S(p). D'après le schéma :"
+],
+[
+"eq",
+"ε(p) = E(p) / [1 + G(p)H(p)] − H(p) D(p) / [1 + G(p)H(p)]"
+],
+[
+"p",
+"En asservissement, E(p) = 10/p. Avec le théorème de la valeur finale :"
+],
+[
+"eq",
+"ε∞ = lim(p→0) p · (10/p) · p(1 + 0,25p)(1 + 0,1p) / [p(1 + 0,25p)(1 + 0,1p) + 1] = 0"
+],
+[
+"p",
+"En régulation, D(p) = 1/p :"
+],
+[
+"eq",
+"ε∞ = − lim(p→0) p · (1/p) · (1 + 0,1p) / [p(1 + 0,25p)(1 + 0,1p) + 1] = −1"
+],
+[
+"p",
+"On retrouve bien les valeurs lues sur le Scope à la question 6 (0 et −1°)."
+],
+[
+"p",
+"Le système suit parfaitement une consigne constante, parce que la boucle ouverte contient un intégrateur (classe 1). Le problème, c'est que cet intégrateur est placé après l'endroit où la perturbation entre. Avant la perturbation, il n'y a que G(p), qui a un gain statique de 1. Une perturbation constante de 1° laisse donc une erreur de 1°. Pour un pilote automatique, ça ne va pas : un simple courant constant suffit à faire dévier le navire pour de bon."
+],
+[
+"h1",
+"4. Correction du système"
+],
+[
+"h2",
+"4.1 Correcteur proportionnel"
+],
+[
+"p",
+"J'ajoute un gain Kc = 10 entre le comparateur et l'actionneur."
+],
+[
+"cap",
+"cap_fig14_kc10_schema.png",
+"système corrigé par un gain Kc",
+500
+],
+[
+"img",
+"q8_kc10.png",
+"consigne de 10° et perturbation de +1° à 100 s avec Kc = 10",
+470
+],
+[
+"cap",
+"cap_fig14_kc10_visu_GH_p_.png",
+"Scope Simulink visu_GH(p) avec Kc = 10"
+],
+[
+"cap",
+"cap_fig14_kc10_visu_erreur.png",
+"Scope Simulink visu_erreur avec Kc = 10"
+],
+[
+"img",
+"q8_influence_kc.png",
+"influence de Kc sur la réponse à la consigne",
+440
+],
+[
+"q",
+"8",
+[
+"En prenant Kc = 10 : quel est le nom de cette correction ? Indiquer l'influence de Kc sur la réponse indicielle. Déterminer graphiquement l'erreur finale en asservissement et en régulation. Déterminer en modifiant Kc la valeur de Kc critique qui place le système à la limite de stabilité. Comment retrouver cette valeur à partir de l'analyse fréquentielle en boucle ouverte ?"
+]
+],
+[
+"rep"
+],
+[
+"p",
+"C'est une correction proportionnelle (correcteur P)."
+],
+[
+"p",
+"Plus Kc est grand, plus le système est rapide, mais plus il oscille. Le temps de montée passe de 1,46 s (Kc = 1) à 0,33 s (Kc = 5), puis à 0,22 s (Kc = 10). Le dépassement passe de 0,3 % à 44 %, puis à 74 %. Avec Kc = 10, le temps de réponse à 5 % remonte à 7,6 s à cause des oscillations."
+],
+[
+"table",
+[
+"Kc",
+"Temps de montée",
+"Temps de réponse 5 %",
+"Dépassement"
+],
+[
+[
+"1",
+"1,46 s",
+"2,10 s",
+"0,3 %"
+],
+[
+"5",
+"0,33 s",
+"2,75 s",
+"44 %"
+],
+[
+"10",
+"0,22 s",
+"7,63 s",
+"74 %"
+]
+],
+[
+1600,
+2679,
+2679,
+2680
+]
+],
+[
+"p",
+"Sur le Scope avec Kc = 10, l'erreur en asservissement est nulle et l'erreur en régulation vaut −0,1°. Le calcul donne la même chose : ε∞ = −1/Kc = −0,1°. Le gain divise l'erreur due à la perturbation par 10, mais elle ne disparaît pas."
+],
+[
+"img",
+"q8_kc_critique.png",
+"recherche de Kc critique : 13 (amorti), 14 (oscillations entretenues), 15 (divergent)",
+440
+],
+[
+"cap",
+"cap_fig14_kc13_visu_GH_p_.png",
+"Scope Simulink avec Kc = 13 : oscillations amorties"
+],
+[
+"cap",
+"cap_fig14_kc14_visu_GH_p_.png",
+"Scope Simulink avec Kc = 14 : oscillations entretenues (limite de stabilité)"
+],
+[
+"cap",
+"cap_fig14_kc15_visu_GH_p_.png",
+"Scope Simulink avec Kc = 15 : oscillations divergentes"
+],
+[
+"p",
+"En augmentant Kc petit à petit dans Simulink, j'obtiens des oscillations qui ne s'amortissent plus pour Kc critique = 14. Leur période est de 0,99 s, soit une pulsation de 6,32 rad/s. Au-dessus de 14, elles grossissent."
+],
+[
+"p",
+"On retrouve cette valeur avec la marge de gain de G(p)H(p) de la question 4. Sur le lieu de Black, le gain vaut −22,9 dB quand la phase est à −180°. Multiplier la boucle par Kc fait monter le lieu de 20·log(Kc). On est à la limite de stabilité quand le lieu passe par le point critique (0 dB ; −180°). Il faut donc 20·log(Kc) = 22,9 dB, soit Kc = 10^(22,9/20) = 14. Le critère de Routh sur 0,025p³ + 0,35p² + p + Kc = 0 donne aussi 0,35 × 1 > 0,025 × Kc, donc Kc < 14."
+],
+[
+"h2",
+"4.2 Correcteur PI"
+],
+[
+"p",
+"Pour régler le PI, je trace la réponse à un échelon de la boucle ouverte G(p)H(p) avec le script de l'énoncé (fichier tp_correcteur_PI.m)."
+],
+[
+"code",
+[
+"num = 1 ;",
+"den = [0.025 0.35 1 0] ;",
+"H2p = tf(num,den) ;",
+"u = ones(1,15) ;",
+"y = lsim(H2p,u,t) ;",
+"plot(t,y,'r') ;"
+]
+],
+[
+"img",
+"q9_bo_step.png",
+"réponse indicielle de la boucle ouverte G(p)H(p) et son asymptote",
+440
+],
+[
+"p",
+"La courbe a la forme d'un procédé instable (un intégrateur). Son asymptote a une pente k = 1 s⁻¹ et coupe l'axe des temps en τ = 0,35 s, c'est-à-dire T + 0,1 s. J'approche donc la boucle ouverte par k·e^(−τp)/p, avec k = 1 et τ = 0,35 s."
+],
+[
+"q",
+"9",
+[
+"Identifier les valeurs de Kc et Ic, en vous servant de la méthode pratique vue en cours pour déterminer les valeurs du correcteur PID."
+]
+],
+[
+"rep"
+],
+[
+"p",
+"J'utilise la table de réglage pour un procédé instable identifié en boucle ouverte, colonne PI parallèle. C'est cette forme qui correspond au correcteur de l'énoncé, R(p) = Kc + 1/(Ti·p) :"
+],
+[
+"eq",
+"Kc = 0,8 / (k·τ) = 0,8 / 0,35 = 2,29"
+],
+[
+"eq",
+"Ti = k·τ² / 0,15 = 0,1225 / 0,15 = 0,817 s"
+],
+[
+"p",
+"Dans Simulink, le bloc PID parallèle s'écrit P + I/s. On a donc Ic = 1/Ti :"
+],
+[
+"eq",
+"Kc = 2,29     Ic = 1,22     Kd = 0"
+],
+[
+"p",
+"Remarque : je n'avais pas la table du cours sous les yeux en écrivant ce compte rendu. J'ai pris la table classique pour un procédé instable. Si la table du cours a d'autres coefficients, Kc et Ic changent, mais la méthode reste la même : on garde k = 1 et τ = 0,35 s et on applique les formules du cours. Par exemple, avec la règle de Ziegler-Nichols en boucle ouverte (Kp = 0,9/(kτ), Ti = 3,3τ), on trouve Kc = 2,57 et Ti = 1,16 s, soit Ic = Kc/Ti = 2,23 en forme parallèle. Le comportement est proche. Je garde le premier réglage, parce qu'il correspond directement à l'écriture du PI de l'énoncé."
+],
+[
+"p",
+"J'ajoute un bloc PID Controller avec Proportional = 2,29, Integral = 1,22 et Derivative = 0. Puis je relance la simulation de la partie 3 (consigne 10°, perturbation de +1° à 100 s)."
+],
+[
+"cap",
+"cap_q10_schema.png",
+"schéma Simulink avec le correcteur PID Controller (D = 0)",
+500
+],
+[
+"img",
+"q10_pi.png",
+"système corrigé par le PI : cap et erreur",
+470
+],
+[
+"cap",
+"cap_q10_visu_GH_p_.png",
+"Scope Simulink visu_GH(p) avec le correcteur PI"
+],
+[
+"cap",
+"cap_q10_visu_erreur.png",
+"Scope Simulink visu_erreur avec le correcteur PI"
+],
+[
+"img",
+"q10_comparaison.png",
+"réponse à la consigne : sans correction, P (Kc = 10) et PI",
+440
+],
+[
+"img",
+"q10_rejet.png",
+"rejet de la perturbation de +1° appliquée à t = 100 s",
+440
+],
+[
+"q",
+"10",
+[
+"Observer les résultats obtenus. Que pouvez-vous en conclure sur ce correcteur ?"
+]
+],
+[
+"rep"
+],
+[
+"table",
+[
+"Correcteur",
+"ε∞ asserv.",
+"ε∞ régul.",
+"Dépass.",
+"Tm 10-90 %",
+"Tr 5 %",
+"Mφ / MG"
+],
+[
+[
+"Aucun (Kc = 1)",
+"0",
+"−1°",
+"0,3 %",
+"1,46 s",
+"2,10 s",
+"70,9° / 22,9 dB"
+],
+[
+"P (Kc = 10)",
+"0",
+"−0,1°",
+"74 %",
+"0,22 s",
+"7,63 s",
+"9,0° / 2,9 dB"
+],
+[
+"PI",
+"0",
+"0",
+"43 %",
+"0,50 s",
+"2,45 s",
+"36,6° / 13,9 dB"
+]
+],
+[
+1700,
+1350,
+1350,
+1200,
+1200,
+1100,
+1738
+]
+],
+[
+"p",
+"Pour ce pilote, le PI est le meilleur des trois. Son intégrateur est placé avant la perturbation, donc il compense complètement une dérive constante : l'erreur en régulation revient à 0. Après la perturbation de 1°, l'écart monte au plus à 0,46°, puis il disparaît en une dizaine de secondes. Le système est aussi plus rapide que sans correcteur (0,50 s de temps de montée au lieu de 1,46 s), et il oscille beaucoup moins qu'avec Kc = 10."
+],
+[
+"p",
+"Par contre, il donne un dépassement de 43 % sur un échelon de consigne, et la marge de phase descend à 36,6°. Pour un changement de cap de 10°, le navire irait jusqu'à 14,3°. Si c'est gênant, on peut baisser Kc ou Ic de 20 à 30 %. La réponse sera un peu plus lente, mais l'erreur en régulation restera nulle tant qu'Ic n'est pas à 0."
+],
+[
+"h2",
+"4.3 Comportement en présence de vagues"
+],
+[
+"p",
+"J'ajoute un Signal Generator (sinus, amplitude 1, fréquence 0,2 Hz, unités en Hertz) pour représenter les vagues. Le courant fait maintenant dériver le navire de 5°, donc Step1 a une valeur finale de 5. L'énoncé ne dit pas à quel moment cette dérive arrive. J'ai choisi t = 100 s, comme dans la partie 3, pour que le système ait le temps de se stabiliser avant. Avec un autre instant, le résultat serait le même, simplement décalé dans le temps."
+],
+[
+"cap",
+"cap_fig16_pi_schema.png",
+"schéma Simulink du système complet",
+500
+],
+[
+"q",
+"11",
+[
+"Analyser le comportement du système sans le PID (Kc = 1 et Ic = 0) pour cette nouvelle configuration. Conclure."
+]
+],
+[
+"rep"
+],
+[
+"img",
+"q11_vagues.png",
+"sans correcteur : consigne 10°, vagues 0,2 Hz et dérive de 5° à 100 s",
+470
+],
+[
+"cap",
+"cap_fig16_sans_pid_visu_GH_p_.png",
+"Scope Simulink sans PID (Kc = 1, Ic = 0)"
+],
+[
+"p",
+"Avant 100 s, le cap oscille autour de 10° avec une amplitude de ±0,78°. Le calcul donne la même valeur : |H(jω)/(1 + G(jω)H(jω))| = 0,78 pour ω = 2π × 0,2 = 1,26 rad/s. Après 100 s, rien ne compense la dérive de 5°. Le cap moyen passe à 15°, soit une erreur de −5°, et les oscillations de ±0,78° continuent."
+],
+[
+"p",
+"Sans correcteur, le pilote ne tient pas le cap. On ne peut pas naviguer avec 5° d'erreur permanente, et les vagues passent presque sans être atténuées."
+],
+[
+"q",
+"12",
+[
+"Analyser le comportement du système avec le PID (valeurs calculées à la question 9) pour cette nouvelle configuration. Conclure."
+]
+],
+[
+"rep"
+],
+[
+"img",
+"q12_vagues.png",
+"avec le PI : consigne 10°, vagues 0,2 Hz et dérive de 5° à 100 s",
+470
+],
+[
+"cap",
+"cap_fig16_pi_visu_GH_p_.png",
+"Scope Simulink avec le PI"
+],
+[
+"p",
+"Avec Kc = 2,29 et Ic = 1,22, la dérive de 5° est complètement corrigée. Le cap moyen revient à 10° quelques secondes après t = 100 s et l'erreur moyenne retombe à 0. Les oscillations dues aux vagues passent de ±0,78° à ±0,58°, soit environ 26 % de moins."
+],
+[
+"p",
+"Le PI règle le problème le plus grave, la dérive due au courant. Il ne peut pas supprimer les vagues. À 0,2 Hz (1,26 rad/s), on est proche de la bande passante de la boucle, alors que l'action intégrale agit surtout sur les basses fréquences. Pour réduire encore ces oscillations de cap, il faudrait une boucle plus rapide (un actionneur plus rapide, ou une action dérivée bien réglée). Sinon, on peut accepter ces ±0,6°, qui restent petits par rapport à la consigne."
+],
+[
+"h1",
+"Conclusion"
+],
+[
+"p",
+"Grâce à l'essai en boucle ouverte, j'ai modélisé le navire par un intégrateur suivi d'un premier ordre, H(p) = 1/(p(1 + 0,25p)), avec moins de 0,2 % d'erreur. Avec l'actionneur, le système passe au troisième ordre. La marge de gain n'est plus infinie (22,9 dB), et le gain critique vaut 14."
+],
+[
+"p",
+"Sans correcteur, le pilote suit bien la consigne, mais une perturbation constante de 1° laisse 1° d'erreur. Un correcteur proportionnel réduit cette erreur sans la supprimer, et le système se met vite à osciller. Le PI réglé à partir de la boucle ouverte (Kc = 2,29 ; Ic = 1,22) supprime l'erreur en régulation et rend le système plus rapide. Il atténue aussi un peu les vagues. Le seul défaut, c'est son dépassement de 43 %."
+],
+[
+"h1",
+"Annexe : fichiers fournis"
+],
+[
+"li",
+[
+"matlab/tp_identification.m : tracé de s(t), modèle H(p), erreur relative (questions 1 et 2)",
+"matlab/tp_analyse.m : lieu de Black, marges, réponse en boucle fermée, erreurs théoriques, Kc critique (questions 3 à 8)",
+"matlab/tp_correcteur_PI.m : réponse en boucle ouverte G(p)H(p) et calcul du PI (question 9)",
+"matlab/construire_modeles_simulink.m : construit les modèles Simulink tp_fig7, tp_fig9, tp_fig11, tp_fig13, tp_fig14, tp_q10 et tp_fig16",
+"matlab/generer_captures_simulink.m : lance toutes les simulations et enregistre les schémas et les captures des Scopes dans captures/",
+"matlab/generer_black_et_reponse.m : lieu de Black et réponse indicielle en boucle fermée sans Simulink Control Design (questions 3 à 5)",
+"matlab/reponse_tf.m, marges_bo.m, infos_reponse.m : petites fonctions qui remplacent lsim, margin et stepinfo",
+"python/ : scripts qui ont produit les courbes et les valeurs numériques de ce rapport"
+]
+],
+[
+"p",
+"Je n'ai pas la Control System Toolbox, donc tf, lsim et margin ne marchent pas sur mon poste. Les fichiers tp_*.m font les mêmes calculs que le code de l'énoncé avec les trois petites fonctions ci-dessus, et ils donnent les mêmes valeurs que dans ce rapport. Le code montré dans le rapport reste celui de l'énoncé."
+]
+]

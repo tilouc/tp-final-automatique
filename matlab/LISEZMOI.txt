@@ -1,0 +1,19 @@
+Captures Simulink du TP
+
+1. Ouvrir MATLAB et se placer dans ce dossier (matlab/).
+2. Taper : generer_captures_simulink
+3. Le script construit les modeles tp_fig7, tp_fig9, tp_fig11, tp_fig13, tp_fig14, tp_q10 et tp_fig16,
+   les simule un par un et ecrit dans ../captures :
+   - cap_*_schema.png : schema bloc de chaque modele
+   - cap_*_<scope>.png : donnees de chaque Scope apres simulation
+   - cap_q3_black.png  : lieu de Black (generer_black_et_reponse, sans Simulink Control Design)
+   - cap_q5_step.png   : reponse indicielle en boucle fermee et ses caracteristiques
+4. Pour regenerer le rapport, depuis le dossier rapport/ : python3 contenu.py puis node build_rapport.js
+
+Scripts des questions (sans Control System Toolbox)
+
+- tp_identification : questions 1 et 2
+- tp_analyse        : questions 3 a 8 (Black, marges, reponse en boucle fermee, erreurs, Kc critique)
+- tp_correcteur_PI  : question 9 (reglage du PI, reponse et marges)
+Ils utilisent reponse_tf.m, marges_bo.m et infos_reponse.m a la place de tf, lsim, margin et stepinfo.
+
