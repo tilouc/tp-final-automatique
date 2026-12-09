@@ -1,6 +1,13 @@
 % Construit automatiquement les schemas Simulink du TP.
 % Usage : construire_modeles_simulink  (cree tp_fig7, tp_fig9, tp_fig11, tp_fig13, tp_fig14, tp_q10, tp_fig16)
 function construire_modeles_simulink()
+% Verification que Simulink est disponible avant de construire quoi que ce soit
+if exist('new_system') == 0 || ~license('test','Simulink')
+    error('TP:simulink', ['Simulink n''est pas installe ou pas couvert par la licence de ce MATLAB. ' ...
+           'Tapez "ver" pour voir les produits installes, puis ajoutez Simulink ' ...
+           '(HOME > Add-Ons > Get Add-Ons) et, pour les questions 3 a 5, Simulink Control Design.']);
+end
+load_system('simulink');   % charge la bibliotheque Simulink
 Gnum='1'; Gden='[0.1 1]'; Hnum='1'; Hden='[0.25 1 0]';
 
 % ---- Figure 7 : chaine directe G -> H
@@ -37,7 +44,7 @@ m = nouveau('tp_fig16','150'); boucle(m,'pid',2); save_system(m);
 end
 
 function m = nouveau(nom,stop)
-if bdIsLoaded(nom), close_system(nom,0); end
+try, close_system(nom,0); catch, end   % ferme le modele s'il etait deja ouvert
 new_system(nom); open_system(nom); set_param(nom,'StopTime',stop); m = nom;
 end
 function tfb(m,nom,n,d,pos)
